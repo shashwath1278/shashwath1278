@@ -23,7 +23,7 @@
 
 ## `> ./shared-shell --public`
 
-Everyone who visits shares this terminal. Click a command below, hit **Submit new issue**, and give it a minute. Your command and its output will show up here for the next person who stops by. You'll need to be signed in to GitHub. It's not a real shell, just a set of commands I wrote.
+Everyone who visits shares this terminal. Click a command below, hit **Submit new issue**, and give it a minute and see what happens!
 
 <!-- shash-os:terminal -->
 <picture>
