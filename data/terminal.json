@@ -24,8 +24,21 @@
         "Castle early. Commit often."
       ],
       "t": "2026-12-06T06:52:07+00:00"
+    },
+    {
+      "user": "shashwath1278",
+      "cmd": "whoami",
+      "out": [
+        "name:      Shashwath Prabhu",
+        "role:      Full-Stack Developer & AI Engineer (Bangalore, India)",
+        "now:       Project Intern @ HPE | Fullstack Engineer Intern @ Chessworld.ai",
+        "next:      Software Engineer @ Hewlett Packard Enterprise (upcoming)",
+        "interests: autonomous systems, LLM pipelines, cybersecurity, scalable backends",
+        "fun_fact:  \"I break things on purpose - and sometimes even fix them\""
+      ],
+      "t": "2026-12-06T07:22:33+00:00"
     }
   ],
-  "total": 2,
+  "total": 3,
   "visitors": []
 }
