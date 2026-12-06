@@ -9,7 +9,7 @@ import html
 FONT = ("'JetBrains Mono','Cascadia Mono','SF Mono',SFMono-Regular,Menlo,Consolas,"
         "'DejaVu Sans Mono','Liberation Mono',monospace")
 CW = 8.4   # character advance in px
-LH = 20    # line height in px
+LH = 24    # line height in px (roomy, so screens don't feel cluttered)
 
 THEMES = {
     # GitHub dark mode -> green phosphor monitor with a black bezel

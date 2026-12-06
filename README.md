@@ -7,9 +7,9 @@
 
 <!-- shash-os:boot -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=202612060652">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-light.svg?v=202612060652">
-  <img alt="SHASH-OS boot sequence: BIOS self test, login, then neofetch with live GitHub stats" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=202612060652" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=8b2f2f21bf75">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-light.svg?v=8b2f2f21bf75">
+  <img alt="SHASH-OS boot sequence: BIOS self test, login, then neofetch with live GitHub stats" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=8b2f2f21bf75" width="100%">
 </picture>
 <!-- /shash-os:boot -->
 
@@ -27,9 +27,9 @@ A real terminal that every visitor shares. **Click a command** → GitHub opens 
 
 <!-- shash-os:terminal -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=2-06f35dbdbb">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-light.svg?v=2-06f35dbdbb">
-  <img alt="SHASH-OS shared terminal: the latest commands typed by visitors" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=2-06f35dbdbb" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=9945b365a19c">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-light.svg?v=9945b365a19c">
+  <img alt="SHASH-OS shared terminal: the latest commands typed by visitors" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=9945b365a19c" width="100%">
 </picture>
 <!-- /shash-os:terminal -->
 

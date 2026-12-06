@@ -98,8 +98,8 @@ def bezel(th, w, h, rx):
 def render_boot(stats, prof, theme):
     th = THEMES[theme]
     d = Doc()
-    W, H = 900, 560
-    SX, SY, SW, SH, RX = 36, 28, 828, 476, 18
+    W, H = 900, 604
+    SX, SY, SW, SH, RX = 36, 28, 828, 520, 18
     X0, Y0 = SX + 26, SY + 32
 
     def Y(row):
@@ -187,7 +187,8 @@ def render_boot(stats, prof, theme):
     if stats.get("streak_current") is None:
         streak = "syncing"
     else:
-        streak = f"{stats['streak_current']} days current, {stats['streak_best']} days best"
+        cur, best = stats["streak_current"], stats["streak_best"]
+        streak = f"{cur} day{'s' if cur != 1 else ''} current, {best} day{'s' if best != 1 else ''} best"
     langs = ", ".join(f"{n} {p}%" for n, p in stats["languages"][:3]) or "syncing"
     info = [
         [("guest", "acc"), ("@", "fg"), ("shash-os", "acc")],
@@ -197,7 +198,6 @@ def render_boot(stats, prof, theme):
         kv("Now", " | ".join(f"{j['short_title']} @ {j['short_org']}" for j in jobs_now)),
         kv("Next", " | ".join(f"{j['title']} @ {j['short_org']}" for j in jobs_next) + " (upcoming)", "hi"),
         kv("Uptime", f"{uptime(created)} on GitHub (since {created:%b %Y})"),
-        kv("Packages", f"{num(stats['repos'])} repos, {num(stats['stars'])} stars, {num(stats['followers'])} followers"),
         kv("Commits", f"{num(commits)} public, {num(stats.get('contributions'))} total contributions"),
         kv("Streak", streak),
         kv("Langs", langs),
@@ -210,11 +210,13 @@ def render_boot(stats, prof, theme):
     for i, segs in enumerate(info):
         C.append(at(t + i * 0.05, line(ix, Y(2 + i), segs)))
     t_col = t + len(info) * 0.05 + 0.1
+    row_colors = 2 + len(info) + 1
+    row_prompt = row_colors + 2
     blocks = "".join(
-        f'<rect x="{ix + k * 3 * CW:.1f}" y="{Y(18) - 13:.1f}" width="{3 * CW:.1f}" height="16" '
+        f'<rect x="{ix + k * 3 * CW:.1f}" y="{Y(row_colors) - 13:.1f}" width="{3 * CW:.1f}" height="16" '
         f'fill="{mix(th["scr0"], th["hi"], (k + 1) / 8)}"/>' for k in range(8))
     C.append(at(t_col, blocks))
-    C.append(at(t_col + 0.35, line(X0, Y(20), prompt) + cursor(X(18), Y(20))))
+    C.append(at(t_col + 0.35, line(X0, Y(row_prompt), prompt) + cursor(X(18), Y(row_prompt))))
 
     # ---- assemble -----------------------------------------------------------------------
     cx, cy = SX + SW / 2, SY + SH / 2
@@ -257,7 +259,7 @@ def entry_lines(entry):
 def render_terminal(state, prof, theme):
     th = THEMES[theme]
     d = Doc()
-    W, ROWS, TB = 900, 18, 36
+    W, ROWS, TB = 900, 17, 36
     SX, SY, SW = 12, TB, W - 24
     SH = 26 + ROWS * LH
     H = SY + SH + 12
@@ -265,18 +267,24 @@ def render_terminal(state, prof, theme):
     X0, Y0 = SX + 18, SY + 28
 
     history = state.get("history", [])
-    rows = []  # (segs, entry_index, line_index)
+    rows = []  # (segs, entry_index, line_index); li == -1 is a blank spacer between commands
     for ei, e in enumerate(history):
+        if ei > 0:
+            rows.append(([], ei, -1))
         for li, segs in enumerate(entry_lines(e)):
             rows.append((segs, ei, li))
     if not history:
         rows = [([("SHASH-OS shared shell. Nobody has typed anything yet - be the first!", "fg")], -1, 0)]
-    rows = rows[-(ROWS - 1):]
+    rows = rows[-(ROWS - 2):]  # leave room for a spacer + the waiting prompt
+    while rows and rows[0][2] == -1:  # never start the window with a spacer
+        rows.pop(0)
     newest = len(history) - 1
 
     parts, t_done = [], 0.3
     for r, (segs, ei, li) in enumerate(rows):
         y = Y0 + r * LH
+        if li == -1:
+            continue
         if ei != newest or newest < 0:
             parts.append(line(X0, y, segs))
         elif li == 0:  # newest command gets typed out
@@ -290,12 +298,11 @@ def render_terminal(state, prof, theme):
             parts.append(at(t_done + (li - 1) * 0.05, line(X0, y, segs)))
     n_out = sum(1 for _, ei, li in rows if ei == newest and li > 0)
     t_prompt = t_done + n_out * 0.05 + 0.15
-    yp = Y0 + len(rows) * LH
+    yp = Y0 + (len(rows) + 1) * LH
     prompt = [("guest", "acc"), ("@shash-os", "fg"), (":~$ ", "dim")]
     parts.append(at(t_prompt, line(X0, yp, prompt) + cursor(X0 + 18 * CW, yp)))
 
     total = state.get("total", 0)
-    visitors = len(state.get("visitors", []))
     last = f" | last: @{history[-1]['user']}" if history else ""
     body = (bezel(th, W, H, 14) +
             "".join(f'<circle cx="{26 + i * 20}" cy="{TB / 2 + 1}" r="6" fill="{c}"/>'
@@ -303,12 +310,12 @@ def render_terminal(state, prof, theme):
             f'<text x="92" y="{TB / 2 + 5}" fill="{th["bartext"]}" font-size="13" font-weight="700">'
             f'guest@shash-os: ~ (shared shell)</text>'
             f'<text x="{W - 22}" y="{TB / 2 + 5}" text-anchor="end" fill="{th["bartext"]}" font-size="11">'
-            f'{total:,} cmds | {visitors:,} visitors{last}</text>'
+            f'{total:,} cmds{last}</text>'
             f'<rect x="{SX}" y="{SY}" width="{SW}" height="{SH}" rx="{RX}" fill="url(#scr)"/>'
             f'<g clip-path="url(#screen)"><g class="flk" filter="url(#glow)">{"".join(parts)}</g></g>'
             + crt_overlay(SX, SY, SW, SH, RX))
     defs = crt_defs(th, SX, SY, SW, SH, RX) + "".join(d.defs)
-    title = (f"SHASH-OS shared terminal on {prof['name']}'s profile: {total} commands run by {visitors} visitors"
+    title = (f"SHASH-OS shared terminal on {prof['name']}'s profile: {total} commands run so far"
              + (f", latest: {history[-1]['cmd']}" if history else ""))
     return wrap_svg(W, H, title, defs, body, th)
 
@@ -400,19 +407,25 @@ def write_boot():
     if stats is None:
         raise SystemExit("data/stats.json missing - run scripts/stats.py first")
     ASSETS.mkdir(exist_ok=True)
-    for theme in THEMES:
-        (ASSETS / f"boot-{theme}.svg").write_text(render_boot(stats, PROFILE, theme), encoding="utf-8")
-    sync_readme(boot_version=re.sub(r"\D", "", stats["fetched_at"])[:12])
+    svgs = {theme: render_boot(stats, PROFILE, theme) for theme in THEMES}
+    for theme, svg in svgs.items():
+        (ASSETS / f"boot-{theme}.svg").write_text(svg, encoding="utf-8")
+    sync_readme(boot_version=content_version(svgs))
 
 
 def write_terminal():
     state = load_json("terminal.json", {"history": [], "total": 0, "visitors": []})
     ASSETS.mkdir(exist_ok=True)
-    for theme in THEMES:
-        (ASSETS / f"terminal-{theme}.svg").write_text(render_terminal(state, PROFILE, theme), encoding="utf-8")
-    import hashlib  # version = content hash, so any change gets a fresh URL past GitHub's image cache
-    digest = hashlib.sha1(json.dumps(state.get("history", []), sort_keys=True).encode()).hexdigest()[:10]
-    sync_readme(term_version=f"{state.get('total', 0)}-{digest}")
+    svgs = {theme: render_terminal(state, PROFILE, theme) for theme in THEMES}
+    for theme, svg in svgs.items():
+        (ASSETS / f"terminal-{theme}.svg").write_text(svg, encoding="utf-8")
+    sync_readme(term_version=content_version(svgs))
+
+
+def content_version(svgs):
+    """Fingerprint of the rendered images: any visual change gets a fresh URL past GitHub's image cache."""
+    import hashlib
+    return hashlib.sha1("".join(svgs[k] for k in sorted(svgs)).encode()).hexdigest()[:12]
 
 
 if __name__ == "__main__":
