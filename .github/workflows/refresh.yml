@@ -1,0 +1,50 @@
+name: SHASH-OS refresh stats
+
+# Pulls live numbers from the GitHub API and redraws the boot screen.
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "data/profile.json"
+      - ".github/workflows/refresh.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shash-os-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live GitHub stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: add a STATS_TOKEN secret (classic PAT, read:user) to include private contributions.
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: python scripts/stats.py
+
+      - name: Render boot screen
+        run: python scripts/render.py boot
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json assets/boot-dark.svg assets/boot-light.svg README.md
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "chore(shash-os): refresh live stats"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

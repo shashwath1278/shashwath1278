@@ -1,0 +1,70 @@
+{
+  "created_at": "2024-06-02T11:54:38+00:00",
+  "repos": 41,
+  "stars": 9,
+  "followers": 35,
+  "languages": [
+    [
+      "JavaScript",
+      27
+    ],
+    [
+      "Python",
+      21
+    ],
+    [
+      "TypeScript",
+      21
+    ],
+    [
+      "C++",
+      12
+    ]
+  ],
+  "language_basis": "repos",
+  "projects": [
+    {
+      "name": "CTF-Toolkit",
+      "description": "A curated collection of tools, techniques, and resources for competing in Capture The Flag (CTF) events. This repository focuses on key domains such as cryptography, web exploitation, binary exploitation, reverse engineering, and forensics, providing essential utilities and tips for beginners and advanced participants alike.",
+      "stars": 4,
+      "language": "-"
+    },
+    {
+      "name": "Genai-lab-project",
+      "description": "",
+      "stars": 1,
+      "language": "TypeScript"
+    },
+    {
+      "name": "OSINT-Resources",
+      "description": "A curated list of OSINT tools and techniques for ethical investigations. Each tool is linked directly for ease of access.",
+      "stars": 1,
+      "language": "-"
+    },
+    {
+      "name": "ReactMate",
+      "description": "React Chess Master is a fully functional chess game built using React.js and chess.js (The Online version will be dropping soon.) .This web-based application allows players to engage in real-time chess games with smooth, interactive visuals. Enjoy a modern chess experience with intuitive gameplay.",
+      "stars": 1,
+      "language": "JavaScript"
+    },
+    {
+      "name": "Software-Testing-Component",
+      "description": "",
+      "stars": 1,
+      "language": "Python"
+    },
+    {
+      "name": "UIAlchemy",
+      "description": "A fast, customizable CLI for creating React apps with a variety of pre-configured UI stacks.",
+      "stars": 1,
+      "language": "JavaScript"
+    }
+  ],
+  "last_push": "2026-11-25T17:00:05+00:00",
+  "commits": null,
+  "contributions": null,
+  "streak_current": null,
+  "streak_best": null,
+  "fetched_at": "2026-12-06T06:42:41+00:00",
+  "source": "rest"
+}

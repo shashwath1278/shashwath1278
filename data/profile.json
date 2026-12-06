@@ -1,0 +1,57 @@
+{
+  "login": "shashwath1278",
+  "name": "Shashwath Prabhu",
+  "location": "Bangalore, India",
+  "role": "Full-Stack Developer & AI Engineer",
+  "jobs": [
+    { "title": "Project Intern", "short_title": "Project Intern", "org": "Hewlett Packard Enterprise", "short_org": "HPE", "status": "now" },
+    { "title": "Fullstack Engineer Intern", "short_title": "Fullstack Eng Intern", "org": "Chessworld.ai", "short_org": "Chessworld.ai", "status": "now" },
+    { "title": "Software Engineer", "short_title": "SWE", "org": "Hewlett Packard Enterprise", "short_org": "HPE", "status": "upcoming" }
+  ],
+  "interests": ["autonomous systems", "LLM pipelines", "cybersecurity", "scalable backends"],
+  "fun_fact": "I break things on purpose - and sometimes even fix them",
+  "stack_line": "python, typescript, fastapi, next.js, react, langgraph, rag",
+  "cloud_line": "gcp, docker, postgres, mongodb, redis, supabase",
+  "security_line": "kali, burp suite, wireshark  [OWASP Top 10: ACTIVE]",
+  "bios_devices": ["LangGraph / RAG / FastAPI"],
+  "usb_devices": "Kali Linux, Burp Suite, Wireshark",
+  "contacts": [
+    { "name": "linkedin", "url": "https://www.linkedin.com/in/shashwath-prabhu-1b144827a/", "label": "linkedin.com/in/shashwath-prabhu-1b144827a" },
+    { "name": "mail", "url": "mailto:drs.prabhu2018@gmail.com", "label": "drs.prabhu2018@gmail.com" },
+    { "name": "discord", "url": "https://discord.gg/shash", "label": "discord.gg/shash" },
+    { "name": "reddit", "url": "https://www.reddit.com/user/Ok-Flight9847/", "label": "reddit.com/user/Ok-Flight9847" },
+    { "name": "x", "url": "https://x.com/PrabhuShas26482", "label": "x.com/PrabhuShas26482" }
+  ],
+  "skills": [
+    ["22/tcp", "Python/FastAPI", 88, ""],
+    ["80/tcp", "React/Next.js 14", 80, ""],
+    ["443/tcp", "LLMs/RAG/LangGraph", 80, ""],
+    ["3000/tcp", "JavaScript/TS", 72, ""],
+    ["5432/tcp", "PostgreSQL/MongoDB", 64, ""],
+    ["6379/tcp", "GCP/Docker", 56, ""],
+    ["8080/tcp", "PyTorch/ML", 56, ""],
+    ["8443/tcp", "CyberSec/PenTest", 48, "[ACTIVE]"]
+  ],
+  "missions": [
+    ["+", "ACTIVE", "Architecting projects @ HPE"],
+    ["+", "ACTIVE", "Building distributed AI pipelines @ Chessworld AI"],
+    ["+", "ACTIVE", "Exploring OWASP Top 10 & automated security patching"],
+    ["!", "UPCOMING", "Software Engineer @ HPE"],
+    ["#", "QUEUED", "Deep-dive into cloud security & GCP services"],
+    ["#", "QUEUED", "Contribute to open-source security tools"]
+  ],
+  "fortunes": [
+    "It works on my machine. Shipping the machine.",
+    "A rook in time saves nine pawns.",
+    "Never trust user input. Especially issues titled 'cmd:'.",
+    "Castle early. Commit often.",
+    "Every LLM pipeline is just retries with confidence.",
+    "Ctrl+C, Ctrl+V: the original agentic workflow.",
+    "The S in IoT stands for Security.",
+    "There are 10 kinds of people: those who read binary and those who scroll past.",
+    "git commit -m 'final' && git commit -m 'final_final_v2'",
+    "Weeks of coding can save you hours of planning.",
+    "Talk is cheap. Show me the stack trace.",
+    "In chess and in prod: always check the checks."
+  ]
+}

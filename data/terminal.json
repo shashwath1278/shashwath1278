@@ -1,0 +1,36 @@
+{
+  "history": [
+    {
+      "user": "shashwath1278",
+      "cmd": "whoami",
+      "out": [
+        "name:      Shashwath Prabhu",
+        "role:      Full-Stack Developer & AI Engineer (Bangalore, India)",
+        "now:       Project Intern @ HPE | Fullstack Engineer Intern @ Chessworld.ai",
+        "next:      Software Engineer @ Hewlett Packard Enterprise (upcoming)",
+        "interests: autonomous systems, LLM pipelines, cybersecurity, scalable backends",
+        "fun_fact:  \"I break things on purpose - and sometimes even fix them\""
+      ],
+      "t": "2026-12-06T06:42:43+00:00"
+    },
+    {
+      "user": "shashwath1278",
+      "cmd": "nmap skills",
+      "out": [
+        "PORT      STATE  SERVICE             PROFICIENCY",
+        "--------- ------ ------------------- ------------------------------",
+        "22/tcp    open   Python/FastAPI      ██████████████████████░░  88%",
+        "80/tcp    open   React/Next.js 14    ████████████████████░░░░  80%",
+        "443/tcp   open   LLMs/RAG/LangGraph  ████████████████████░░░░  80%",
+        "3000/tcp  open   JavaScript/TS       ██████████████████░░░░░░  72%",
+        "5432/tcp  open   PostgreSQL/MongoDB  ████████████████░░░░░░░░  64%",
+        "6379/tcp  open   GCP/Docker          ██████████████░░░░░░░░░░  56%",
+        "8080/tcp  open   PyTorch/ML          ██████████████░░░░░░░░░░  56%",
+        "8443/tcp  open   CyberSec/PenTest    ████████████░░░░░░░░░░░░  48%  [ACTIVE]"
+      ],
+      "t": "2026-12-06T06:42:43+00:00"
+    }
+  ],
+  "total": 2,
+  "visitors": []
+}
