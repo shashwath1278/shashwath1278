@@ -128,11 +128,12 @@ def render_boot(stats, prof, theme):
                                        ("  (AI-accelerated)", "dim")])))
     A.append(at(1.4, line(X0, Y(4), [("Memory Test : ", "fg")])))
     steps, t = 7, 1.45
-    if commits:
+    contrib = stats.get("contributions")
+    if contrib:
         for k in range(1, steps):
             A.append(between(t + (k - 1) * 0.08, t + k * 0.08,
-                             line(X(14), Y(4), [(f"{commits * k // steps:,} commits", "fg")])))
-        final = [(f"{commits:,} commits ", "hi"), ("OK", "acc")]
+                             line(X(14), Y(4), [(f"{contrib * k // steps:,} contributions", "fg")])))
+        final = [(f"{contrib:,} contributions ", "hi"), ("OK", "acc")]
     else:
         final = [("syncing with github ... ", "fg"), ("OK", "acc")]
     A.append(at(t + (steps - 1) * 0.08, line(X(14), Y(4), final)))
@@ -197,7 +198,7 @@ def render_boot(stats, prof, theme):
         kv("Next", " | ".join(f"{j['title']} @ {j['short_org']}" for j in jobs_next) + " (upcoming)", "hi"),
         kv("Uptime", f"{uptime(created)} on GitHub (since {created:%b %Y})"),
         kv("Packages", f"{num(stats['repos'])} repos, {num(stats['stars'])} stars, {num(stats['followers'])} followers"),
-        kv("Commits", f"{num(commits)} all-time, {num(stats.get('contributions'))} contributions"),
+        kv("Commits", f"{num(commits)} public, {num(stats.get('contributions'))} total contributions"),
         kv("Streak", streak),
         kv("Langs", langs),
         kv("Stack", prof["stack_line"]),
@@ -241,7 +242,8 @@ def render_boot(stats, prof, theme):
             f'<circle cx="{SX + SW - 10}" cy="{label_y - 4}" r="3.2" fill="{th["led"]}"/>')
     defs = crt_defs(th, SX, SY, SW, SH, RX) + "".join(d.defs)
     title = (f"SHASH-OS boot sequence for {prof['name']}: BIOS self test, login, then neofetch with live GitHub "
-             f"stats ({num(stats['repos'])} repos, {num(stats['stars'])} stars, {num(commits)} commits)")
+             f"stats ({num(stats['repos'])} repos, {num(stats['stars'])} stars, "
+             f"{num(stats.get('contributions'))} contributions)")
     return wrap_svg(W, H, title, defs, body, th)
 
 

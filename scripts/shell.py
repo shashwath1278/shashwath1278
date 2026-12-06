@@ -105,7 +105,7 @@ def c_neofetch(_):
     return [
         f"guest@shash-os  OS: SHASH-OS 2.0 LTS   Uptime: {render.uptime(created)} on GitHub",
         f"Repos: {num(s.get('repos'))}   Stars: {num(s.get('stars'))}   Followers: {num(s.get('followers'))}   "
-        f"Commits: {num(s.get('commits'))}",
+        f"Contributions: {num(s.get('contributions'))}",
         f"Langs: {', '.join(f'{n} {p}%' for n, p in s.get('languages', [])[:3])}   Next: {nxt}",
     ]
 

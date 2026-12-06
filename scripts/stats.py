@@ -123,14 +123,15 @@ def fetch_graphql():
     if not pinned:
         pinned = [repo_entry(r) for r in sorted(repos, key=lambda r: (-r["stargazerCount"], r["name"]))[:6]]
 
-    commits = contributions = 0
+    commits = private = contributions = 0
     days = {}
     start = created
     while start < NOW:
         end = min(start + dt.timedelta(days=365), NOW)
         c = gql(YEAR_QUERY, login=LOGIN, **{"from": start.isoformat(), "to": end.isoformat()})
         coll = c["user"]["contributionsCollection"]
-        commits += coll["totalCommitContributions"] + coll["restrictedContributionsCount"]
+        commits += coll["totalCommitContributions"]          # public commits
+        private += coll["restrictedContributionsCount"]      # private-repo activity (GitHub only gives a total)
         contributions += coll["contributionCalendar"]["totalContributions"]
         for w in coll["contributionCalendar"]["weeks"]:
             for day in w["contributionDays"]:
@@ -148,6 +149,7 @@ def fetch_graphql():
         "projects": pinned,
         "last_push": last_push.isoformat(),
         "commits": commits,
+        "private_contributions": private,
         "contributions": contributions,
         "streak_current": current,
         "streak_best": best,
@@ -176,6 +178,7 @@ def fetch_rest():
         "projects": projects,
         "last_push": last_push.isoformat(),
         "commits": None,
+        "private_contributions": None,
         "contributions": None,
         "streak_current": None,
         "streak_best": None,
@@ -193,7 +196,7 @@ def main():
         stats = fetch_rest()
         source = "rest"
         # REST can't see contributions; keep the last values the Action fetched, if any.
-        for k in ("commits", "contributions", "streak_current", "streak_best"):
+        for k in ("commits", "private_contributions", "contributions", "streak_current", "streak_best"):
             if stats[k] is None and previous.get(k) is not None:
                 stats[k] = previous[k]
     stats["fetched_at"] = NOW.isoformat(timespec="seconds")
