@@ -80,7 +80,6 @@ query($login: String!) {
       nodes {
         name description stargazerCount pushedAt
         primaryLanguage { name }
-        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } }
       }
     }
     pinnedItems(first: 6, types: REPOSITORY) {
@@ -115,10 +114,13 @@ def fetch_graphql():
     u = gql(MAIN_QUERY, login=LOGIN)["user"]
     created = parse_time(u["createdAt"])
     repos = u["repos"]["nodes"]
+    # Languages are counted per repo (primary language), like the "Top Languages by Repo" card.
+    # Counting bytes lets bundled/minified JavaScript drown out everything else.
     weights = {}
     for r in repos:
-        for e in r["languages"]["edges"]:
-            weights[e["node"]["name"]] = weights.get(e["node"]["name"], 0) + e["size"]
+        lang = (r.get("primaryLanguage") or {}).get("name")
+        if lang:
+            weights[lang] = weights.get(lang, 0) + 1
     pinned = [repo_entry(r) for r in u["pinnedItems"]["nodes"] if r]
     if not pinned:
         pinned = [repo_entry(r) for r in sorted(repos, key=lambda r: (-r["stargazerCount"], r["name"]))[:6]]
@@ -145,7 +147,7 @@ def fetch_graphql():
         "stars": sum(r["stargazerCount"] for r in repos),
         "followers": u["followers"]["totalCount"],
         "languages": lang_percentages(weights),
-        "language_basis": "bytes",
+        "language_basis": "repos",
         "projects": pinned,
         "last_push": last_push.isoformat(),
         "commits": commits,

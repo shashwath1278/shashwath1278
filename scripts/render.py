@@ -356,6 +356,7 @@ def profile_blocks():
     nmap.append("```")
     missions = ["```diff"] + [f"{sym} [{status}]{' ' * (10 - len(status))}{text}"
                               for sym, status, text in p["missions"]] + ["```"]
+    # "whoami" and "nmap" blocks are only written if the README has their markers.
     return {"contacts": contacts, "commands": commands, "whoami": whoami,
             "nmap": "\n".join(nmap), "missions": "\n".join(missions)}
 
@@ -409,7 +410,9 @@ def write_terminal():
     ASSETS.mkdir(exist_ok=True)
     for theme in THEMES:
         (ASSETS / f"terminal-{theme}.svg").write_text(render_terminal(state, PROFILE, theme), encoding="utf-8")
-    sync_readme(term_version=state.get("total", 0))
+    import hashlib  # version = content hash, so any change gets a fresh URL past GitHub's image cache
+    digest = hashlib.sha1(json.dumps(state.get("history", []), sort_keys=True).encode()).hexdigest()[:10]
+    sync_readme(term_version=f"{state.get('total', 0)}-{digest}")
 
 
 if __name__ == "__main__":

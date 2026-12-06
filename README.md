@@ -27,9 +27,9 @@ A real terminal that every visitor shares. **Click a command** → GitHub opens 
 
 <!-- shash-os:terminal -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-light.svg?v=2">
-  <img alt="SHASH-OS shared terminal: the latest commands typed by visitors" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=2" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=2-06f35dbdbb">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-light.svg?v=2-06f35dbdbb">
+  <img alt="SHASH-OS shared terminal: the latest commands typed by visitors" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/terminal-dark.svg?v=2-06f35dbdbb" width="100%">
 </picture>
 <!-- /shash-os:terminal -->
 
@@ -42,56 +42,6 @@ A real terminal that every visitor shares. **Click a command** → GitHub opens 
 <sub>Feeling curious? Open an issue titled <code>cmd: &lt;anything&gt;</code>. There are a few easter eggs in there.</sub>
 
 </div>
-
-<details>
-<summary><code>cat whoami.yaml</code> <sub>(plain-text version of the boot screen)</sub></summary>
-
-<!-- shash-os:whoami -->
-```yaml
-name: Shashwath Prabhu
-role: Full-Stack Developer & AI Engineer
-location: Bangalore, India
-currently: Project Intern @ Hewlett Packard Enterprise and Fullstack Engineer Intern @ Chessworld.ai
-upcoming: Software Engineer @ Hewlett Packard Enterprise
-interests: ["autonomous systems", "LLM pipelines", "cybersecurity", "scalable backends"]
-fun_fact: "I break things on purpose - and sometimes even fix them"
-```
-<!-- /shash-os:whoami -->
-
-</details>
-
-<br/>
-
-## `> nmap -sV skills`
-
-<!-- shash-os:nmap -->
-```
-PORT      STATE  SERVICE             PROFICIENCY
-───────── ────── ─────────────────── ──────────────────────────────────────
-22/tcp    open   Python/FastAPI      ██████████████████████░░  88%
-80/tcp    open   React/Next.js 14    ████████████████████░░░░  80%
-443/tcp   open   LLMs/RAG/LangGraph  ████████████████████░░░░  80%
-3000/tcp  open   JavaScript/TS       ██████████████████░░░░░░  72%
-5432/tcp  open   PostgreSQL/MongoDB  ████████████████░░░░░░░░  64%
-6379/tcp  open   GCP/Docker          ██████████████░░░░░░░░░░  56%
-8080/tcp  open   PyTorch/ML          ██████████████░░░░░░░░░░  56%
-8443/tcp  open   CyberSec/PenTest    ████████████░░░░░░░░░░░░  48%  [ACTIVE]
-```
-<!-- /shash-os:nmap -->
-
-<br/>
-
-## `> apt list --installed`
-
-```
-python/stable        [installed]  fastapi, pytorch, langgraph, langchain, rag
-javascript/stable    [installed]  react, next.js 14, node
-typescript/stable    [installed]  next.js, react
-databases/stable     [installed]  postgresql, mongodb, supabase, redis
-cloud/stable         [installed]  gcp, docker
-security/testing     [installed]  kali linux, burp suite, wireshark
-tools/stable         [installed]  git, figma, html, css
-```
 
 <br/>
 
