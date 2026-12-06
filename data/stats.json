@@ -6,22 +6,22 @@
   "languages": [
     [
       "JavaScript",
-      80
-    ],
-    [
-      "TypeScript",
-      12
-    ],
-    [
-      "Jupyter Notebook",
-      3
+      26
     ],
     [
       "Python",
-      3
+      24
+    ],
+    [
+      "TypeScript",
+      21
+    ],
+    [
+      "C++",
+      12
     ]
   ],
-  "language_basis": "bytes",
+  "language_basis": "repos",
   "projects": [
     {
       "name": "CTF-Toolkit",
@@ -60,12 +60,12 @@
       "language": "JavaScript"
     }
   ],
-  "last_push": "2026-12-06T06:50:28+00:00",
-  "commits": 540,
+  "last_push": "2026-12-06T06:52:22+00:00",
+  "commits": 541,
   "private_contributions": 1931,
-  "contributions": 2514,
+  "contributions": 2515,
   "streak_current": 1,
   "streak_best": 12,
-  "fetched_at": "2026-12-06T06:50:35+00:00",
+  "fetched_at": "2026-12-06T06:52:28+00:00",
   "source": "graphql"
 }
