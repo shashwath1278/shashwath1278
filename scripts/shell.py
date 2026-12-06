@@ -343,12 +343,12 @@ def reply_body(user, known, cmd, out):
     if known:
         shown = "\n".join([f"{user}@shash-os:~$ {safe}"] + out).replace("```", "'''")
         return (f"```console\n{shown}\n```\n"
-                f"Done - your command is now on the shared terminal at **[github.com/{LOGIN}]"
-                f"(https://github.com/{LOGIN})** (give it a minute and refresh).\n\n"
-                f"Run another: {suggestions}")
+                f"Added to the terminal on [my profile](https://github.com/{LOGIN}). "
+                f"Give it a minute and refresh.\n\n"
+                f"Try another: {suggestions}")
     return (f"```console\n{user}@shash-os:~$ {safe}\nbash: {safe}: command not found\n```\n"
-            f"That one isn't installed on SHASH-OS. Try [`help`]({issue_link('help')}) to see every "
-            f"command, or: {suggestions}")
+            f"That one doesn't exist (yet). [`help`]({issue_link('help')}) lists the ones that do, "
+            f"or try: {suggestions}")
 
 
 def process_issues():

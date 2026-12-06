@@ -330,9 +330,9 @@ def issue_link(cmd):
     login = PROFILE["login"]
     q = urllib.parse.urlencode({
         "title": f"cmd: {cmd}",
-        "body": "Press **Submit new issue**. SHASH-OS runs your command and adds it to the shared terminal "
-                "on the profile (usually within a minute). Change the command in the title if you like - "
-                "keep the `cmd:` prefix. `help` lists everything.",
+        "body": "Just hit **Submit new issue**. Your command will show up in the terminal on my profile "
+                "in about a minute. You can change the command in the title, just keep the `cmd:` part. "
+                "`help` shows them all.",
     }, quote_via=urllib.parse.quote)
     return f"https://github.com/{login}/{login}/issues/new?{q}"
 
