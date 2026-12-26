@@ -7,9 +7,9 @@
 
 <!-- shash-os:boot -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=e620080291c2">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-light.svg?v=e620080291c2">
-  <img alt="SHASH-OS boot sequence: BIOS self test, login, then neofetch with live GitHub stats" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=e620080291c2" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=b1209f73044a">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-light.svg?v=b1209f73044a">
+  <img alt="SHASH-OS boot sequence: BIOS self test, login, then neofetch with live GitHub stats" src="https://raw.githubusercontent.com/shashwath1278/shashwath1278/main/assets/boot-dark.svg?v=b1209f73044a" width="100%">
 </picture>
 <!-- /shash-os:boot -->
 
